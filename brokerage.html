@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Brokerage Command Center</title>
+<link rel="icon" href="/logo.svg">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="/config.js"></script>
+<style>
+  *{box-sizing:border-box}html,body{margin:0}
+  body{font-family:Inter,system-ui,sans-serif;color:var(--ink,#1d1a16);background:var(--paper,#f4f1ea);min-height:100vh}
+  h1,h2,h3{font-family:Georgia,serif;font-weight:800;margin:0}
+  .wrap{max-width:1180px;margin:0 auto;padding:20px 20px 70px}
+  .eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+  h1.pt{margin:2px 0 4px}
+  .sub{color:var(--ink2);font-size:14px;margin-bottom:6px}
+  .alert{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 4px}
+  .chip{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:7px 13px;font-size:12.5px;color:var(--ink2);text-decoration:none}
+  .chip:hover{border-color:var(--accent)}
+  .chip b{color:var(--accent)}
+  .chip.warn{background:#fbf4e9;border-color:#e6d3ad;color:#7a5a17}.chip.warn b{color:#a9741a}
+  .chip.ok{background:#eef6f0;border-color:#c7e2cf;color:#2f6a52}.chip.ok b{color:#2f6a52}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:14px 0 8px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 16px}
+  .kpi .n{font-family:Georgia,serif;font-weight:800;font-size:26px;color:var(--accent);line-height:1.05}
+  .kpi .l{font-size:11.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin-top:3px}
+  .kpi.soft .n{color:var(--ink2)}
+  h3.sec{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:24px 0 8px;display:flex;align-items:baseline;gap:10px}
+  h3.sec small{font-family:Inter;font-weight:500;text-transform:none;letter-spacing:0;font-size:12px;color:var(--mut)}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:13px;overflow:hidden}
+  th{text-align:left;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);padding:10px 13px;border-bottom:1px solid var(--line)}
+  td{padding:11px 13px;border-bottom:1px solid var(--line2);font-size:14px;vertical-align:middle}
+  tr:last-child td{border-bottom:none}
+  td.r,th.r{text-align:right}
+  .g{font-family:Georgia,serif;font-weight:700}
+  .accent{color:var(--accent);font-weight:700}
+  .mut{color:var(--mut)}
+  .nm{font-weight:700}
+  .cap{min-width:120px}
+  .bar{height:7px;border-radius:99px;background:var(--line2);overflow:hidden;margin-top:5px}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px}
+  .capt{font-size:11px;color:var(--mut);margin-top:3px}
+  .capt.met{color:var(--accent);font-weight:700}
+  .pipe{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px}
+  .pcol{flex:1;min-width:120px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 13px}
+  .pcol .st{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+  .pcol .ct{font-family:Georgia,serif;font-weight:800;font-size:22px;color:var(--ink);margin:3px 0}
+  .pcol .vl{font-size:12px;color:var(--accent);font-weight:600}
+  .foot{color:var(--mut);font-size:11.5px;margin-top:22px;line-height:1.6}
+</style>
+</head>
+<body>
+<script src="/hub-nav.js" defer></script>
+<script src="/redata.js"></script>
+<script src="/assistant.js" defer></script>
+<div class="wrap">
+  <div class="eyebrow">Abode OS · Brokerage</div>
+  <h1 class="pt">Brokerage Command Center</h1>
+  <div class="sub">Every agent's production, splits, and pipeline — rolled up to the brokerage.</div>
+
+  <div class="alert" id="alerts"></div>
+
+  <div class="cards">
+    <div class="kpi"><div class="n" id="kRev">—</div><div class="l">Brokerage net revenue (YTD closed)</div></div>
+    <div class="kpi soft"><div class="n" id="kGci">—</div><div class="l">Company GCI (closed)</div></div>
+    <div class="kpi soft"><div class="n" id="kAgentNet">—</div><div class="l">Paid out to agents</div></div>
+    <div class="kpi soft"><div class="n" id="kPipe">—</div><div class="l">Open pipeline value</div></div>
+  </div>
+
+  <h3 class="sec">Production leaderboard <small>closed deals · split &amp; cap applied per agent</small></h3>
+  <table>
+    <thead><tr>
+      <th>Agent</th><th class="r">Closed</th><th class="r">GCI</th>
+      <th class="r">Agent net</th><th class="r">Brokerage take</th><th class="cap">Cap progress</th>
+    </tr></thead>
+    <tbody id="lbRows"></tbody>
+  </table>
+
+  <h3 class="sec">Pipeline rollup <small>open deals across the whole brokerage</small></h3>
+  <div class="pipe" id="pipe"></div>
+
+  <div class="foot" id="foot"></div>
+</div>
+
+<script>
+(function(){
+  var el=function(id){return document.getElementById(id);};
+  var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+  var money=function(n){n=+n||0;return '$'+Math.round(n).toLocaleString();};
+  var STAGES=window.RE.STAGES;
+  var LISTINGS=[], AGENTS=[], COMPLIANCE=[], SUMMARY={};
+  var REQ=['ica','agency','psa','sellerDisc','leadPaint','inspection','closing']; // required doc keys (see compliance.html)
+
+  function gci(l){ return (+l.price||0)*(+l.commissionPct||0)/100; }
+  function agentOf(name){ return AGENTS.find(function(a){return (a.name||'')===name;}) || null; }
+
+  // per-agent brokerage math: split take is capped; transaction fee per closing; both are brokerage revenue.
+  function compute(){
+    var closed=LISTINGS.filter(function(l){return l.stage==='Closed';});
+    var byAgent={};
+    closed.forEach(function(l){
+      var nm=l.agent||'Unassigned';
+      (byAgent[nm]=byAgent[nm]||{name:nm,deals:0,gci:0}).deals++;
+      byAgent[nm].gci+=gci(l);
+    });
+    var rows=Object.keys(byAgent).map(function(nm){
+      var r=byAgent[nm], a=agentOf(nm);
+      var split=(a&&a.splitPct!=null)?+a.splitPct:70;
+      var cap=(a&&+a.capAmount>0)?+a.capAmount:Infinity;
+      var fee=(a&&+a.txnFee>0)?+a.txnFee:0;
+      var preCap=r.gci*(1-split/100);          // brokerage's share of GCI before the cap
+      var splitTake=Math.min(preCap, cap);      // once the agent has paid the cap, brokerage stops taking split
+      var fees=r.deals*fee;
+      var brokerage=splitTake+fees;
+      var agentNet=r.gci-splitTake-fees;
+      return {name:nm,deals:r.deals,gci:r.gci,split:split,cap:cap,splitTake:splitTake,fees:fees,brokerage:brokerage,agentNet:agentNet,
+              capPct:(cap===Infinity?0:Math.min(1,splitTake/cap)), capMet:(cap!==Infinity&&splitTake>=cap-0.5)};
+    }).sort(function(x,y){return y.gci-x.gci;});
+    var tot={gci:0,brokerage:0,agentNet:0};
+    rows.forEach(function(r){tot.gci+=r.gci;tot.brokerage+=r.brokerage;tot.agentNet+=r.agentNet;});
+    return {rows:rows,tot:tot,closed:closed};
+  }
+
+  function daysTo(d){ if(!d)return null; var t=new Date(d+'T00:00:00'), now=new Date(); return Math.round((t-now)/86400000); }
+
+  function render(){
+    var c=compute();
+    SUMMARY=c;
+    el('kRev').textContent=money(c.tot.brokerage);
+    el('kGci').textContent=money(c.tot.gci);
+    el('kAgentNet').textContent=money(c.tot.agentNet);
+    var open=LISTINGS.filter(function(l){return l.stage!=='Closed';});
+    el('kPipe').textContent=money(open.reduce(function(s,l){return s+(+l.price||0);},0));
+
+    // leaderboard
+    el('lbRows').innerHTML=c.rows.map(function(r){
+      var capCell = r.cap===Infinity
+        ? '<span class="mut" style="font-size:12px">no cap</span>'
+        : '<div class="bar"><i style="width:'+Math.round(r.capPct*100)+'%"></i></div><div class="capt'+(r.capMet?' met':'')+'">'+(r.capMet?'Cap met — 100% to agent':money(r.splitTake)+' / '+money(r.cap))+'</div>';
+      return '<tr><td><div class="nm">'+esc(r.name)+'</div><div class="mut" style="font-size:11.5px">'+r.split+'% split'+(r.fees?' · '+money(r.fees)+' fees':'')+'</div></td>'+
+        '<td class="r">'+r.deals+'</td>'+
+        '<td class="r g">'+money(r.gci)+'</td>'+
+        '<td class="r">'+money(r.agentNet)+'</td>'+
+        '<td class="r accent">'+money(r.brokerage)+'</td>'+
+        '<td class="cap">'+capCell+'</td></tr>';
+    }).join('')||'<tr><td colspan="6" class="mut" style="padding:16px">No closed deals yet.</td></tr>';
+
+    // pipeline rollup
+    el('pipe').innerHTML=STAGES.filter(function(s){return s!=='Closed';}).map(function(st){
+      var items=open.filter(function(l){return (l.stage||'Lead')===st;});
+      var val=items.reduce(function(s,l){return s+(+l.price||0);},0);
+      return '<div class="pcol"><div class="st">'+esc(st)+'</div><div class="ct">'+items.length+'</div><div class="vl">'+(val?money(val):'—')+'</div></div>';
+    }).join('');
+
+    // alert strip: license + compliance health (cross-links to the tier pages)
+    var expiring=AGENTS.filter(function(a){var d=daysTo(a.licenseExp); return (d!=null&&d<=60)||a.status==='Onboarding'||a.license==='PENDING';}).length;
+    var compMap={}; COMPLIANCE.forEach(function(r){compMap[r.id]=r;});
+    var flagged=LISTINGS.filter(function(l){
+      if(l.stage!=='Under Contract'&&l.stage!=='Closed')return false;
+      var r=compMap[l.id]; if(!r)return true; return REQ.some(function(k){return !(r.docs&&r.docs[k]);});
+    }).length;
+    var a=[];
+    a.push('<span class="chip ok"><b>'+AGENTS.filter(function(x){return x.status==='Active';}).length+'</b> active agents</span>');
+    a.push('<a class="chip '+(expiring?'warn':'')+'" href="/agents.html'+S()+'">'+(expiring?'⚠ ':'')+'<b>'+expiring+'</b> license'+(expiring===1?'':'s')+' need attention</a>');
+    a.push('<a class="chip '+(flagged?'warn':'ok')+'" href="/compliance.html'+S()+'">'+(flagged?'⚠ ':'')+'<b>'+flagged+'</b> file'+(flagged===1?'':'s')+' missing docs</a>');
+    el('alerts').innerHTML=a.join('');
+
+    el('foot').innerHTML='Brokerage take = the brokerage’s share of GCI (100% − the agent’s split) up to each agent’s annual cap, plus per-closing transaction fees. '+
+      'Agent net = GCI − brokerage take. Set each agent’s split, cap, and fee on the <a href="/agents.html'+S()+'">Agents &amp; Licensing</a> page. Figures reflect closed deals in the current data.';
+  }
+  function S(){ var t=(new URLSearchParams(location.search).get('sess')); return t?('?sess='+encodeURIComponent(t)):''; }
+
+  function load(){ Promise.all([window.RE.list('listings'),window.RE.list('agents'),window.RE.list('compliance')]).then(function(r){ LISTINGS=r[0]||[]; AGENTS=r[1]||[]; COMPLIANCE=r[2]||[]; render(); }); }
+
+  window.AssistantContext=function(){
+    var c=SUMMARY.rows?SUMMARY:compute();
+    return { view:'brokerage command center',
+      companyGCIclosed:Math.round(c.tot.gci), brokerageNetRevenue:Math.round(c.tot.brokerage), paidToAgents:Math.round(c.tot.agentNet),
+      leaderboard:c.rows.map(function(r){return {agent:r.name,closedDeals:r.deals,gci:Math.round(r.gci),agentNet:Math.round(r.agentNet),brokerageTake:Math.round(r.brokerage),splitPct:r.split,capMet:r.capMet};}),
+      openPipeline:LISTINGS.filter(function(l){return l.stage!=='Closed';}).length };
+  };
+  load();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Compliance</title>
+<link rel="icon" href="/logo.svg">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="/config.js"></script>
+<style>
+  *{box-sizing:border-box}html,body{margin:0}
+  body{font-family:Inter,system-ui,sans-serif;color:var(--ink,#1d1a16);background:var(--paper,#f4f1ea);min-height:100vh}
+  h1,h2,h3{font-family:Georgia,serif;font-weight:800;margin:0}
+  .wrap{max-width:1120px;margin:0 auto;padding:20px 20px 70px}
+  .eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+  .sub{color:var(--ink2);font-size:14px;margin:3px 0 4px}
+  .bar{display:flex;align-items:center;gap:12px;margin:12px 0 14px;flex-wrap:wrap}
+  .pill{font-size:12.5px;color:var(--ink2);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:7px 13px}.pill b{color:var(--accent)}
+  .pill.warn{background:#fbf4e9;border-color:#e6d3ad;color:#8a5f14}.pill.warn b{color:#a9741a}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:13px;overflow:hidden}
+  th{text-align:left;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);padding:11px 13px;border-bottom:1px solid var(--line)}
+  td{padding:12px 13px;border-bottom:1px solid var(--line2);font-size:14px;vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  tr.row{cursor:pointer}tr.row:hover td{background:var(--cream)}
+  .nm{font-weight:700}
+  .stg{font-size:10.5px;font-weight:700;text-transform:uppercase;padding:2px 8px;border-radius:99px;background:rgba(0,0,0,.06);color:var(--ink2);white-space:nowrap}
+  .prog{min-width:150px}
+  .bar2{height:8px;border-radius:99px;background:var(--line2);overflow:hidden;margin-top:5px}
+  .bar2 i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+  .bar2 i.bad{background:linear-gradient(90deg,#d98b3a,#c0722a)}
+  .pt{font-size:11.5px;color:var(--mut);margin-top:3px}
+  .pt.done{color:var(--accent);font-weight:700}.pt.flag{color:#a9741a;font-weight:700}
+  .miss{margin-top:5px;display:flex;flex-wrap:wrap;gap:4px}
+  .mtag{font-size:10.5px;background:#fbf1e5;color:#a9741a;border:1px solid #ecd6b3;border-radius:99px;padding:2px 8px}
+  .aud{font-size:11.5px;color:var(--mut)}
+  .mut{color:var(--mut)}
+  .scrim{position:fixed;inset:0;background:rgba(20,25,30,.5);z-index:60;display:none;align-items:center;justify-content:center;padding:18px}.scrim.on{display:flex}
+  .modal{background:var(--card);border-radius:16px;max-width:520px;width:100%;max-height:90vh;overflow:auto;padding:20px 22px;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+  .modal h2{color:var(--accent);font-size:19px;margin-bottom:2px}
+  .modal .meta{font-size:12.5px;color:var(--mut);margin-bottom:12px}
+  .doc{display:flex;align-items:center;gap:11px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin-bottom:7px;cursor:pointer;background:var(--paper)}
+  .doc:hover{border-color:var(--accent)}
+  .doc input{width:18px;height:18px;flex:none}
+  .doc .dl{font-size:13.5px;color:var(--ink)}
+  .doc.on{background:#eef6f0;border-color:#c7e2cf}
+  .fld{margin-top:10px}.fld label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--mut);font-weight:700;margin-bottom:4px}
+  .fld textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:9px 10px;font:inherit;font-size:13.5px;background:var(--paper);color:var(--ink);min-height:50px}
+  .btn{background:linear-gradient(180deg,var(--accent),var(--accent2));color:var(--onAccent);border:none;border-radius:10px;padding:11px 17px;font-weight:700;font-family:Georgia,serif;font-size:14px;cursor:pointer}
+  .mini{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:inherit;font-weight:600;cursor:pointer;color:var(--ink2)}
+  .mrow{display:flex;gap:9px;margin-top:14px}
+  .discl{font-size:11px;color:var(--mut);margin-top:20px;line-height:1.6}
+  a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent)!important;outline-offset:2px}
+</style>
+</head>
+<body>
+<script src="/hub-nav.js" defer></script>
+<script src="/redata.js"></script>
+<script src="/assistant.js" defer></script>
+<div class="wrap">
+  <div class="eyebrow">Abode OS · Brokerage</div>
+  <h1>Compliance</h1>
+  <div class="sub">Every deal's transaction file — the required documents, what's missing, and who last touched it.</div>
+  <div class="bar">
+    <span class="pill"><b id="pComplete">—</b> files complete</span>
+    <span class="pill warn"><b id="pFlag">—</b> under-contract / closed missing docs</span>
+    <span class="pill"><b id="pOpen">—</b> in progress</span>
+  </div>
+  <table>
+    <thead><tr><th>Deal</th><th>Stage</th><th class="prog">Document file</th><th>Last update</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <div class="discl">Advisory checklist to help keep transaction files complete — not legal advice. Confirm requirements with your managing broker or counsel.</div>
+</div>
+
+<div class="scrim" id="scrim" onclick="if(event.target===this)close2()"><div class="modal">
+  <h2 id="mTitle">Transaction file</h2>
+  <div class="meta" id="mMeta"></div>
+  <div id="docList"></div>
+  <div class="fld"><label>File note</label><textarea id="f_note" placeholder="e.g., waiting on lead-paint disclosure from seller"></textarea></div>
+  <div class="mrow"><button class="btn" style="flex:1" onclick="saveIt()">Save file</button><button class="mini" onclick="close2()">Cancel</button></div>
+</div></div>
+
+<script>
+(function(){
+  var el=function(id){return document.getElementById(id);};
+  var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+  // required transaction documents — keys must match brokerage.html REQ + the seed compliance records
+  var DOCS=[['ica','Listing / Buyer Agreement'],['agency','Agency Disclosure'],['psa','Purchase & Sale Agreement'],['sellerDisc','Seller Property Disclosure'],['leadPaint','Lead-Based Paint Disclosure'],['inspection','Inspection Contingency / Removal'],['closing','Closing / Settlement Statement']];
+  var LISTINGS=[], COMP=[], MAP={}, CUR=null, WHO='';
+  var stageIx=function(s){var o=['Lead','Active','Showing','Offer','Under Contract','Closed'];var i=o.indexOf(s);return i<0?0:i;};
+  var needComplete=function(l){return l.stage==='Under Contract'||l.stage==='Closed';};
+  function rec(id){ return MAP[id]||{id:id,docs:{},note:''}; }
+  function doneCount(r){ return DOCS.filter(function(d){return r.docs&&r.docs[d[0]];}).length; }
+  function missing(r){ return DOCS.filter(function(d){return !(r.docs&&r.docs[d[0]]);}); }
+
+  function render(){
+    MAP={}; COMP.forEach(function(r){MAP[r.id]=r;});
+    var deals=LISTINGS.slice().sort(function(a,b){
+      var fa=(needComplete(a)&&missing(rec(a.id)).length>0)?1:0, fb=(needComplete(b)&&missing(rec(b.id)).length>0)?1:0;
+      if(fa!==fb)return fb-fa;                     // flagged first
+      if(stageIx(b.stage)!==stageIx(a.stage))return stageIx(b.stage)-stageIx(a.stage); // later stage first
+      return (+b.price||0)-(+a.price||0);
+    });
+    var complete=0, flag=0, open=0;
+    LISTINGS.forEach(function(l){ var r=rec(l.id), d=doneCount(r); if(d===DOCS.length)complete++; if(needComplete(l)&&missing(r).length>0)flag++; if(!needComplete(l))open++; });
+    el('pComplete').textContent=complete; el('pFlag').textContent=flag; el('pOpen').textContent=open;
+
+    el('rows').innerHTML=deals.map(function(l){
+      var r=rec(l.id), d=doneCount(r), miss=missing(r), flagged=needComplete(l)&&miss.length>0, pct=Math.round(d/DOCS.length*100);
+      var ptClass=d===DOCS.length?'done':(flagged?'flag':'');
+      var ptTxt=d+'/'+DOCS.length+' on file'+(d===DOCS.length?' · complete':(flagged?' · action needed':''));
+      var missHtml=(flagged&&miss.length)?'<div class="miss">'+miss.map(function(m){return '<span class="mtag">'+esc(m[1])+'</span>';}).join('')+'</div>':'';
+      var aud=r.updatedAt?('<div class="aud">'+esc(r.updatedBy||'—')+'<br>'+esc((r.updatedAt||'').slice(0,10))+'</div>'):'<div class="aud mut">not started</div>';
+      return '<tr class="row" data-id="'+esc(l.id)+'"><td><div class="nm">'+esc(l.address||'—')+'</div><div class="mut" style="font-size:11.5px">'+esc(l.client||'')+(l.agent?' · '+esc(l.agent):'')+'</div>'+(r.note?'<div class="mut" style="font-size:11.5px;margin-top:3px">“'+esc(r.note)+'”</div>':'')+'</td>'+
+        '<td><span class="stg">'+esc(l.stage||'Lead')+'</span></td>'+
+        '<td class="prog"><div class="bar2"><i class="'+(flagged?'bad':'')+'" style="width:'+pct+'%"></i></div><div class="pt '+ptClass+'">'+ptTxt+'</div>'+missHtml+'</td>'+
+        '<td>'+aud+'</td></tr>';
+    }).join('')||'<tr><td colspan="4" class="mut" style="padding:16px">No deals yet.</td></tr>';
+    document.querySelectorAll('[data-id]').forEach(function(row){row.addEventListener('click',function(){openFile(row.getAttribute('data-id'));});});
+  }
+
+  function openFile(id){
+    var l=LISTINGS.find(function(x){return x.id===id;}); if(!l)return;
+    CUR=l; var r=rec(id);
+    el('mTitle').textContent=l.address||'Transaction file';
+    el('mMeta').textContent=(l.client||'')+(l.agent?' · '+l.agent:'')+' · '+(l.stage||'');
+    el('docList').innerHTML=DOCS.map(function(d){var on=!!(r.docs&&r.docs[d[0]]);
+      return '<label class="doc'+(on?' on':'')+'"><input type="checkbox" data-doc="'+d[0]+'"'+(on?' checked':'')+'><span class="dl">'+esc(d[1])+'</span></label>';}).join('');
+    el('f_note').value=r.note||'';
+    el('docList').querySelectorAll('input[data-doc]').forEach(function(cb){cb.addEventListener('change',function(){cb.closest('.doc').classList.toggle('on',cb.checked);});});
+    el('scrim').classList.add('on');
+  }
+  function saveIt(){
+    if(!CUR)return;
+    var docs={}; el('docList').querySelectorAll('input[data-doc]').forEach(function(cb){docs[cb.getAttribute('data-doc')]=cb.checked;});
+    var rc={ id:CUR.id, docs:docs, note:el('f_note').value, updatedBy:(WHO||'Staff'), updatedAt:new Date().toISOString() };
+    window.RE.save('compliance',rc).then(function(){ el('scrim').classList.remove('on'); load(); });
+  }
+  function close2(){ el('scrim').classList.remove('on'); }
+  window.saveIt=saveIt;window.close2=close2;
+
+  window.AssistantContext=function(){
+    return { view:'compliance', requiredDocs:DOCS.map(function(d){return d[1];}),
+      files:LISTINGS.filter(function(l){return needComplete(l);}).map(function(l){var r=rec(l.id);return {deal:l.address,agent:l.agent,stage:l.stage,onFile:doneCount(r)+'/'+DOCS.length,missing:missing(r).map(function(m){return m[1];})};}) };
+  };
+
+  (window.hubWho||Promise.resolve(null)).then(function(w){ WHO=(w&&w.name)||(w&&w.role)||''; });
+  function load(){ Promise.all([window.RE.list('listings'),window.RE.list('compliance')]).then(function(r){ LISTINGS=r[0]||[]; COMP=r[1]||[]; render(); }); }
+  load();
+})();
+</script>
+</body>
+</html>

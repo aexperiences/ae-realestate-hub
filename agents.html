@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Agents &amp; Licensing</title>
+<link rel="icon" href="/logo.svg">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="/config.js"></script>
+<style>
+  *{box-sizing:border-box}html,body{margin:0}
+  body{font-family:Inter,system-ui,sans-serif;color:var(--ink,#1d1a16);background:var(--paper,#f4f1ea);min-height:100vh}
+  h1,h2,h3{font-family:Georgia,serif;font-weight:800;margin:0}
+  .wrap{max-width:1120px;margin:0 auto;padding:20px 20px 70px}
+  .eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+  .bar{display:flex;align-items:center;gap:12px;margin:8px 0 16px;flex-wrap:wrap}.sp{flex:1}
+  .btn{background:linear-gradient(180deg,var(--accent),var(--accent2));color:var(--onAccent);border:none;border-radius:10px;padding:11px 17px;font-weight:700;font-family:Georgia,serif;font-size:14px;cursor:pointer}
+  .pill{font-size:12px;color:var(--ink2);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 12px}
+  .pill b{color:var(--accent)}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:13px;overflow:hidden}
+  th{text-align:left;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);padding:11px 13px;border-bottom:1px solid var(--line)}
+  td{padding:12px 13px;border-bottom:1px solid var(--line2);font-size:14px;vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  tr.row{cursor:pointer}tr.row:hover td{background:var(--cream)}
+  .nm{font-weight:700}
+  .st{font-size:10.5px;font-weight:700;text-transform:uppercase;padding:2px 8px;border-radius:99px;letter-spacing:.03em}
+  .st.Active{background:#eef6f0;color:#2f6a52}.st.Onboarding{background:#fbf4e9;color:#a9741a}.st.Inactive{background:rgba(0,0,0,.06);color:var(--mut)}
+  .lic{font-size:13px}.lic .ex{font-size:11.5px;color:var(--mut)}
+  .flag{color:#a9741a;font-weight:700}.flag.bad{color:#b23b3b}
+  .terms{font-size:12.5px;color:var(--ink2)}
+  .onb{font-size:11.5px;color:var(--mut)}
+  .onb b{color:var(--accent)}
+  .mut{color:var(--mut)}
+  .stmt{font-size:12px;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 10px;cursor:pointer;color:var(--accent);font-weight:600;white-space:nowrap}
+  .stmt:hover{background:var(--cream)}
+  .scrim{position:fixed;inset:0;background:rgba(20,25,30,.5);z-index:60;display:none;align-items:center;justify-content:center;padding:18px}.scrim.on{display:flex}
+  .modal{background:var(--card);border-radius:16px;max-width:560px;width:100%;max-height:90vh;overflow:auto;padding:20px 22px;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+  .modal h2{color:var(--accent);font-size:20px;margin-bottom:12px}
+  .fld{margin-bottom:9px}.fld label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--mut);font-weight:700;margin-bottom:4px}
+  .fld input,.fld select,.fld textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:9px 10px;font:inherit;font-size:13.5px;background:var(--paper);color:var(--ink)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:9px}.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}
+  .checks{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin:4px 0 2px}
+  .checks label{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink2);text-transform:none;letter-spacing:0}
+  .checks input{width:auto}
+  .mrow{display:flex;gap:9px;margin-top:14px}
+  .mini{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:inherit;font-weight:600;cursor:pointer;color:var(--ink2)}.del{color:#b23b3b;border-color:#e6c0c0}
+  /* statement */
+  .stbl{width:100%;border-collapse:collapse;margin-top:6px}
+  .stbl th{padding:7px 8px;font-size:10px}.stbl td{padding:8px;font-size:13px;border-bottom:1px solid var(--line2)}
+  .stbl td.r,.stbl th.r{text-align:right}
+  .skpi{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 4px}
+  .sk{flex:1;min-width:120px;background:var(--paper);border:1px solid var(--line);border-radius:11px;padding:10px 12px}
+  .sk .n{font-family:Georgia,serif;font-weight:800;font-size:18px;color:var(--accent)}.sk .l{font-size:10.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+  a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent)!important;outline-offset:2px}
+</style>
+</head>
+<body>
+<script src="/hub-nav.js" defer></script>
+<script src="/redata.js"></script>
+<script src="/assistant.js" defer></script>
+<div class="wrap">
+  <div class="eyebrow">Abode OS · Brokerage</div>
+  <h1>Agents &amp; Licensing</h1>
+  <div class="bar">
+    <span class="pill"><b id="pTot">—</b> agents</span>
+    <span class="pill"><b id="pActive">—</b> active</span>
+    <span class="pill"><b id="pOnb">—</b> onboarding</span>
+    <span class="pill"><b id="pLic">—</b> license flags</span>
+    <div class="sp"></div>
+    <button class="btn" onclick="openNew()">＋ Add agent</button>
+  </div>
+  <table>
+    <thead><tr><th>Agent</th><th>License</th><th>Status</th><th>Terms</th><th>Onboarding</th><th></th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+</div>
+
+<!-- edit / add agent -->
+<div class="scrim" id="scrim" onclick="if(event.target===this)close2()"><div class="modal">
+  <h2 id="mTitle">Add agent</h2>
+  <div class="fld"><label>Name</label><input id="f_name"></div>
+  <div class="two"><div class="fld"><label>Email</label><input id="f_email"></div>
+    <div class="fld"><label>Phone</label><input id="f_phone"></div></div>
+  <div class="three"><div class="fld"><label>License #</label><input id="f_license"></div>
+    <div class="fld"><label>State</label><input id="f_licenseState" placeholder="ID"></div>
+    <div class="fld"><label>Expires</label><input id="f_licenseExp" type="date"></div></div>
+  <div class="two"><div class="fld"><label>Status</label><select id="f_status"><option>Active</option><option>Onboarding</option><option>Inactive</option></select></div>
+    <div class="fld"><label>Join date</label><input id="f_joinDate" type="date"></div></div>
+  <div class="three"><div class="fld"><label>Split % (agent)</label><input id="f_splitPct" type="number" step="1" placeholder="70"></div>
+    <div class="fld"><label>Annual cap ($)</label><input id="f_capAmount" type="number" placeholder="16000"></div>
+    <div class="fld"><label>Txn fee ($)</label><input id="f_txnFee" type="number" placeholder="395"></div></div>
+  <div class="fld"><label>Onboarding checklist</label>
+    <div class="checks">
+      <label><input type="checkbox" id="o_ica"> Independent contractor agreement</label>
+      <label><input type="checkbox" id="o_w9"> W-9 on file</label>
+      <label><input type="checkbox" id="o_license"> License verified</label>
+      <label><input type="checkbox" id="o_mls"> MLS access</label>
+      <label><input type="checkbox" id="o_eo"> E&amp;O insurance</label>
+      <label><input type="checkbox" id="o_orientation"> Orientation complete</label>
+    </div>
+  </div>
+  <div class="fld"><label>Notes</label><textarea id="f_notes" style="min-height:50px"></textarea></div>
+  <div class="mrow"><button class="btn" style="flex:1" onclick="saveIt()">Save</button><button class="mini del" id="delBtn" onclick="delIt()">Delete</button><button class="mini" onclick="close2()">Cancel</button></div>
+</div></div>
+
+<!-- agent statement -->
+<div class="scrim" id="sscrim" onclick="if(event.target===this)closeStmt()"><div class="modal">
+  <h2 id="sTitle">Commission statement</h2>
+  <div class="mut" id="sMeta" style="font-size:12.5px;margin-bottom:8px"></div>
+  <div class="skpi" id="sKpi"></div>
+  <table class="stbl"><thead><tr><th>Address</th><th>Closed</th><th class="r">Price</th><th class="r">Rate</th><th class="r">Gross</th><th class="r">Agent net</th></tr></thead><tbody id="sRows"></tbody></table>
+  <div class="mrow"><button class="mini" style="flex:1" onclick="closeStmt()">Close</button></div>
+</div></div>
+
+<script>
+(function(){
+  var el=function(id){return document.getElementById(id);};
+  var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+  var money=function(n){n=+n||0;return '$'+Math.round(n).toLocaleString();};
+  var AGENTS=[], LISTINGS=[], CUR=null;
+  var ONB=[['ica','Contractor agreement'],['w9','W-9'],['license','License verified'],['mls','MLS access'],['eo','E&O insurance'],['orientation','Orientation']];
+  function daysTo(d){ if(!d)return null; var t=new Date(d+'T00:00:00'); return Math.round((t-new Date())/86400000); }
+  function gci(l){ return (+l.price||0)*(+l.commissionPct||0)/100; }
+
+  function licCell(a){
+    if(!a.license||a.license==='PENDING') return '<div class="lic"><span class="flag">Pending</span><div class="ex">verification in progress</div></div>';
+    var d=daysTo(a.licenseExp);
+    var flag = d==null?'' : (d<0?'<span class="flag bad"> · expired</span>':(d<=60?'<span class="flag"> · '+d+'d left</span>':''));
+    return '<div class="lic">'+esc(a.license)+' <span class="mut">'+esc(a.licenseState||'')+'</span>'+flag+'<div class="ex">'+(a.licenseExp?('exp '+esc(a.licenseExp)):'no expiry on file')+'</div></div>';
+  }
+  function onbCount(a){ var o=a.onb||{}; return ONB.filter(function(p){return o[p[0]];}).length; }
+
+  function render(){
+    el('pTot').textContent=AGENTS.length;
+    el('pActive').textContent=AGENTS.filter(function(a){return a.status==='Active';}).length;
+    el('pOnb').textContent=AGENTS.filter(function(a){return a.status==='Onboarding';}).length;
+    el('pLic').textContent=AGENTS.filter(function(a){var d=daysTo(a.licenseExp);return a.license==='PENDING'||!a.license||(d!=null&&d<=60);}).length;
+    el('rows').innerHTML=AGENTS.map(function(a){
+      var oc=onbCount(a);
+      return '<tr class="row" data-id="'+esc(a.id)+'"><td><div class="nm">'+esc(a.name||'—')+'</div><div class="mut" style="font-size:11.5px">'+esc(a.email||'')+(a.phone?' · '+esc(a.phone):'')+'</div></td>'+
+        '<td>'+licCell(a)+'</td>'+
+        '<td><span class="st '+esc(a.status||'Active')+'">'+esc(a.status||'Active')+'</span></td>'+
+        '<td class="terms">'+(a.splitPct!=null?a.splitPct+'% split':'—')+'<br><span class="mut">'+(+a.capAmount>0?money(a.capAmount)+' cap':'no cap')+(+a.txnFee>0?' · '+money(a.txnFee)+' fee':'')+'</span></td>'+
+        '<td class="onb"><b>'+oc+'</b>/'+ONB.length+' done'+(oc<ONB.length?'<br><span class="flag">'+ONB.filter(function(p){return !((a.onb||{})[p[0]]);}).map(function(p){return p[1];}).slice(0,2).join(', ')+(ONB.length-oc>2?'…':'')+'</span>':'')+'</td>'+
+        '<td><button class="stmt" data-stmt="'+esc(a.id)+'">Statement →</button></td></tr>';
+    }).join('')||'<tr><td colspan="6" class="mut" style="padding:16px">No agents yet.</td></tr>';
+    document.querySelectorAll('[data-id]').forEach(function(r){r.addEventListener('click',function(e){ if(e.target.closest('[data-stmt]'))return; openEdit(r.getAttribute('data-id')); });});
+    document.querySelectorAll('[data-stmt]').forEach(function(b){b.addEventListener('click',function(e){ e.stopPropagation(); statement(b.getAttribute('data-stmt')); });});
+  }
+
+  var F=['name','email','phone','license','licenseState','licenseExp','status','joinDate','splitPct','capAmount','txnFee','notes'];
+  function openNew(){ CUR=null; el('mTitle').textContent='Add agent'; F.forEach(function(k){el('f_'+k).value=k==='status'?'Onboarding':(k==='splitPct'?'70':(k==='capAmount'?'16000':(k==='txnFee'?'395':(k==='licenseState'?'ID':''))));}); ONB.forEach(function(p){el('o_'+p[0]).checked=false;}); el('delBtn').style.display='none'; el('scrim').classList.add('on'); el('f_name').focus(); }
+  function openEdit(id){ CUR=AGENTS.find(function(x){return x.id===id;}); if(!CUR)return; el('mTitle').textContent='Edit agent'; F.forEach(function(k){el('f_'+k).value=CUR[k]==null?'':CUR[k];}); var o=CUR.onb||{}; ONB.forEach(function(p){el('o_'+p[0]).checked=!!o[p[0]];}); el('delBtn').style.display=''; el('scrim').classList.add('on'); }
+  function saveIt(){ var rec=CUR?Object.assign({},CUR):{}; F.forEach(function(k){var v=el('f_'+k).value; if(k==='splitPct'||k==='capAmount'||k==='txnFee')v=v===''?'':+v; rec[k]=v;}); var o={}; ONB.forEach(function(p){o[p[0]]=el('o_'+p[0]).checked;}); rec.onb=o; window.RE.save('agents',rec).then(function(){close2();load();}); }
+  function delIt(){ if(!CUR||!confirm('Remove this agent from the roster?'))return; window.RE.del('agents',CUR.id).then(function(){close2();load();}); }
+  function close2(){ el('scrim').classList.remove('on'); }
+
+  // per-agent commission statement (same split/cap math as the brokerage rollup)
+  function statement(id){
+    var a=AGENTS.find(function(x){return x.id===id;}); if(!a)return;
+    var mine=LISTINGS.filter(function(l){return (l.agent||'')===a.name && l.stage==='Closed';})
+      .sort(function(x,y){return (y.closeDate||'').localeCompare(x.closeDate||'');});
+    var split=(a.splitPct!=null?+a.splitPct:70), cap=(+a.capAmount>0?+a.capAmount:Infinity), fee=(+a.txnFee>0?+a.txnFee:0);
+    var g=mine.reduce(function(s,l){return s+gci(l);},0);
+    var preCap=g*(1-split/100), splitTake=Math.min(preCap,cap), fees=mine.length*fee, agentNet=g-splitTake-fees;
+    el('sTitle').textContent=a.name+' — commission statement';
+    el('sMeta').textContent=split+'% split · '+(cap===Infinity?'no cap':money(cap)+' annual cap'+(splitTake>=cap-0.5?' (met)':''))+(fee?' · '+money(fee)+' per-closing fee':'');
+    el('sKpi').innerHTML=
+      '<div class="sk"><div class="n">'+mine.length+'</div><div class="l">Closed deals</div></div>'+
+      '<div class="sk"><div class="n">'+money(g)+'</div><div class="l">Gross commission</div></div>'+
+      '<div class="sk"><div class="n">'+money(agentNet)+'</div><div class="l">Agent net</div></div>'+
+      '<div class="sk"><div class="n">'+money(splitTake+fees)+'</div><div class="l">To brokerage</div></div>';
+    el('sRows').innerHTML=mine.length?mine.map(function(l){return '<tr><td>'+esc(l.address||'—')+'</td><td class="mut">'+esc(l.closeDate||'')+'</td><td class="r">'+money(l.price)+'</td><td class="r mut">'+(l.commissionPct||0)+'%</td><td class="r">'+money(gci(l))+'</td><td class="r accent">'+money(gci(l)*(split/100))+'</td></tr>';}).join(''):'<tr><td colspan="6" class="mut" style="padding:12px">No closed deals yet.</td></tr>';
+    el('sscrim').classList.add('on');
+  }
+  function closeStmt(){ el('sscrim').classList.remove('on'); }
+
+  window.openNew=openNew;window.saveIt=saveIt;window.delIt=delIt;window.close2=close2;window.closeStmt=closeStmt;
+
+  window.AssistantContext=function(){ return { view:'agents & licensing',
+    agents:AGENTS.map(function(a){var d=daysTo(a.licenseExp);return {name:a.name,status:a.status,license:a.license,licenseState:a.licenseState,licenseExp:a.licenseExp,daysToExpiry:d,splitPct:a.splitPct,cap:a.capAmount,onboardingDone:onbCount(a)+'/'+ONB.length};}) }; };
+
+  function load(){ Promise.all([window.RE.list('agents'),window.RE.list('listings')]).then(function(r){ AGENTS=r[0]||[]; LISTINGS=r[1]||[]; render(); }); }
+  load();
+})();
+</script>
+</body>
+</html>

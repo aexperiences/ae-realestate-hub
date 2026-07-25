@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Commissions</title>
+<link rel="icon" href="/logo.svg">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="/config.js"></script>
+<style>
+  *{box-sizing:border-box}html,body{margin:0}
+  body{font-family:Inter,system-ui,sans-serif;color:var(--ink,#1d1a16);background:var(--paper,#f4f1ea);min-height:100vh}
+  h1,h2,h3{font-family:Georgia,serif;font-weight:800;margin:0}
+  .wrap{max-width:1080px;margin:0 auto;padding:20px 20px 70px}
+  .eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:14px 0 8px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 16px}
+  .kpi .n{font-family:Georgia,serif;font-weight:800;font-size:26px;color:var(--accent)}
+  .kpi .l{font-size:11.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
+  .kpi.soft .n{color:var(--ink2)}
+  .splitrow{display:flex;align-items:center;gap:9px;margin:14px 0 6px;font-size:13px;color:var(--ink2)}
+  .splitrow input{width:70px;border:1px solid var(--line);border-radius:8px;padding:7px 9px;font:inherit;background:var(--card);color:var(--ink)}
+  h3.sec{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:20px 0 8px}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:13px;overflow:hidden}
+  th{text-align:left;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);padding:10px 13px;border-bottom:1px solid var(--line)}
+  td{padding:11px 13px;border-bottom:1px solid var(--line2);font-size:14px}
+  tr:last-child td{border-bottom:none}
+  td.r,th.r{text-align:right}
+  .g{font-family:Georgia,serif;font-weight:700}
+  .accent{color:var(--accent);font-weight:700}
+  .mut{color:var(--mut)}
+</style>
+</head>
+<body>
+<script src="/hub-nav.js" defer></script>
+<script src="/redata.js"></script>
+<script src="/assistant.js" defer></script>
+<div class="wrap">
+  <div class="eyebrow">Abode OS</div>
+  <h1>Commissions</h1>
+  <div class="splitrow">Agent split <input id="split" type="number" value="70" min="0" max="100" oninput="render()"> % &nbsp;·&nbsp; brokerage keeps the rest.</div>
+  <div class="cards">
+    <div class="kpi"><div class="n" id="kEarned">—</div><div class="l">Earned (closed) · agent net</div></div>
+    <div class="kpi soft"><div class="n" id="kGross">—</div><div class="l">Gross commission (closed)</div></div>
+    <div class="kpi soft"><div class="n" id="kBrok">—</div><div class="l">Brokerage share</div></div>
+    <div class="kpi"><div class="n" id="kPipe">—</div><div class="l">Projected (in escrow) · agent net</div></div>
+  </div>
+  <h3 class="sec">Closed — earned</h3>
+  <table><thead><tr><th>Address</th><th>Client</th><th class="r">Price</th><th class="r">Rate</th><th class="r">Gross</th><th class="r">Agent net</th></tr></thead><tbody id="closedRows"></tbody></table>
+  <h3 class="sec">In escrow — projected</h3>
+  <table><thead><tr><th>Address</th><th>Stage</th><th class="r">Price</th><th class="r">Rate</th><th class="r">Gross</th><th class="r">Agent net</th></tr></thead><tbody id="pipeRows"></tbody></table>
+</div>
+<script>
+(function(){
+  var el=function(id){return document.getElementById(id);};
+  var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+  var money=function(n){n=+n||0;return '$'+Math.round(n).toLocaleString();};
+  var LISTINGS=[];
+  function gross(l){return (+l.price||0)*(+l.commissionPct||0)/100;}
+  function load(){ window.RE.list('listings').then(function(a){ LISTINGS=a||[]; render(); }); }
+  window.render=function(){
+    var split=(+el('split').value||0)/100;
+    var closed=LISTINGS.filter(function(l){return l.stage==='Closed';});
+    var pipe=LISTINGS.filter(function(l){return l.stage==='Under Contract'||l.stage==='Offer';});
+    var g=closed.reduce(function(s,l){return s+gross(l);},0);
+    el('kGross').textContent=money(g); el('kBrok').textContent=money(g*(1-split)); el('kEarned').textContent=money(g*split);
+    el('kPipe').textContent=money(pipe.reduce(function(s,l){return s+gross(l);},0)*split);
+    el('closedRows').innerHTML=closed.length?closed.map(function(l){return '<tr><td>'+esc(l.address||'—')+'</td><td class="mut">'+esc(l.client||'')+'</td><td class="r g">'+money(l.price)+'</td><td class="r mut">'+(l.commissionPct||0)+'%</td><td class="r">'+money(gross(l))+'</td><td class="r accent">'+money(gross(l)*split)+'</td></tr>';}).join(''):'<tr><td colspan="6" class="mut" style="padding:15px">No closed deals yet.</td></tr>';
+    el('pipeRows').innerHTML=pipe.length?pipe.map(function(l){return '<tr><td>'+esc(l.address||'—')+'</td><td class="mut">'+esc(l.stage)+'</td><td class="r g">'+money(l.price)+'</td><td class="r mut">'+(l.commissionPct||0)+'%</td><td class="r">'+money(gross(l))+'</td><td class="r accent">'+money(gross(l)*split)+'</td></tr>';}).join(''):'<tr><td colspan="6" class="mut" style="padding:15px">Nothing in escrow.</td></tr>';
+  };
+  window.AssistantContext=function(){ var split=(+el('split').value||0)/100; var closed=LISTINGS.filter(function(l){return l.stage==='Closed';}); return { view:'commissions', agentSplitPct:(+el('split').value||0), closedGross:Math.round(closed.reduce(function(s,l){return s+gross(l);},0)), agentNetEarned:Math.round(closed.reduce(function(s,l){return s+gross(l)*split;},0)) }; };
+  load();
+})();
+</script>
+</body>
+</html>

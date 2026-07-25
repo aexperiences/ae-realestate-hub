@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Clients & Leads</title>
+<link rel="icon" href="/logo.svg">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="/config.js"></script>
+<style>
+  *{box-sizing:border-box}html,body{margin:0}
+  body{font-family:Inter,system-ui,sans-serif;color:var(--ink,#1d1a16);background:var(--paper,#f4f1ea);min-height:100vh}
+  h1,h2,h3{font-family:Georgia,serif;font-weight:800;margin:0}
+  .wrap{max-width:1080px;margin:0 auto;padding:20px 20px 70px}
+  .eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+  .bar{display:flex;align-items:center;gap:12px;margin:8px 0 16px}.sp{flex:1}
+  .btn{background:linear-gradient(180deg,var(--accent),var(--accent2));color:var(--onAccent);border:none;border-radius:10px;padding:11px 17px;font-weight:700;font-family:Georgia,serif;font-size:14px;cursor:pointer}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:13px;overflow:hidden}
+  th{text-align:left;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);padding:11px 13px;border-bottom:1px solid var(--line)}
+  td{padding:12px 13px;border-bottom:1px solid var(--line2);font-size:14px;vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  tr.row{cursor:pointer}tr.row:hover td{background:var(--cream)}
+  .nm{font-weight:700}
+  .type{font-size:10.5px;font-weight:700;text-transform:uppercase;padding:2px 8px;border-radius:99px;background:rgba(0,0,0,.06);color:var(--ink2)}
+  .type.Buyer{background:rgba(122,82,150,.14);color:#6a4586}.type.Seller{background:rgba(47,93,124,.14);color:var(--accent)}.type.Lead{background:rgba(190,140,40,.16);color:#8a5f14}
+  .ltv{font-family:Georgia,serif;font-weight:800;color:var(--accent)}
+  .mut{color:var(--mut);font-size:12.5px}
+  .scrim{position:fixed;inset:0;background:rgba(20,25,30,.5);z-index:60;display:none;align-items:center;justify-content:center;padding:18px}.scrim.on{display:flex}
+  .modal{background:var(--card);border-radius:16px;max-width:480px;width:100%;padding:20px 22px;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+  .modal h2{color:var(--accent);font-size:20px;margin-bottom:12px}
+  .fld{margin-bottom:9px}.fld label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--mut);font-weight:700;margin-bottom:4px}
+  .fld input,.fld select,.fld textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:9px 10px;font:inherit;font-size:13.5px;background:var(--paper);color:var(--ink)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .mrow{display:flex;gap:9px;margin-top:14px}
+  .mini{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:inherit;font-weight:600;cursor:pointer;color:var(--ink2)}.del{color:#b23b3b;border-color:#e6c0c0}
+</style>
+</head>
+<body>
+<script src="/hub-nav.js" defer></script>
+<script src="/redata.js"></script>
+<script src="/assistant.js" defer></script>
+<div class="wrap">
+  <div class="eyebrow">Abode OS</div>
+  <h1>Clients &amp; Leads</h1>
+  <div class="bar"><span class="mut" id="count"></span><div class="sp"></div><button class="btn" onclick="openNew()">＋ Add contact</button></div>
+  <table><thead><tr><th>Name</th><th>Type</th><th>Source</th><th>Contact</th><th>Deals</th><th>Lifetime value</th></tr></thead><tbody id="rows"></tbody></table>
+</div>
+
+<div class="scrim" id="scrim" onclick="if(event.target===this)close2()"><div class="modal">
+  <h2 id="mTitle">Add contact</h2>
+  <div class="fld"><label>Name</label><input id="f_name"></div>
+  <div class="two"><div class="fld"><label>Type</label><select id="f_type"><option>Lead</option><option>Buyer</option><option>Seller</option></select></div>
+    <div class="fld"><label>Source</label><input id="f_source" placeholder="Referral, Zillow…"></div></div>
+  <div class="two"><div class="fld"><label>Phone</label><input id="f_phone"></div>
+    <div class="fld"><label>Email</label><input id="f_email"></div></div>
+  <div class="fld"><label>Notes</label><textarea id="f_notes" style="min-height:52px"></textarea></div>
+  <div class="mrow"><button class="btn" style="flex:1" onclick="saveIt()">Save</button><button class="mini del" id="delBtn" onclick="delIt()">Delete</button><button class="mini" onclick="close2()">Cancel</button></div>
+</div></div>
+
+<script>
+(function(){
+  var el=function(id){return document.getElementById(id);};
+  var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+  var money=function(n){n=+n||0;return '$'+Math.round(n).toLocaleString();};
+  var CONTACTS=[], LISTINGS=[], CUR=null;
+  function stats(name){ var mine=LISTINGS.filter(function(l){return (l.client||'')===name;}); var closed=mine.filter(function(l){return l.stage==='Closed';});
+    var ltv=closed.reduce(function(s,l){return s+((+l.price||0)*(+l.commissionPct||0)/100);},0); return {deals:mine.length, closed:closed.length, ltv:ltv}; }
+  function load(){ Promise.all([window.RE.list('contacts'),window.RE.list('listings')]).then(function(r){ CONTACTS=r[0]||[]; LISTINGS=r[1]||[]; render(); }); }
+  function render(){
+    el('count').textContent=CONTACTS.length+' contacts';
+    el('rows').innerHTML=CONTACTS.map(function(c){ var s=stats(c.name);
+      return '<tr class="row" data-id="'+esc(c.id)+'"><td><div class="nm">'+esc(c.name||'—')+'</div>'+(c.notes?'<div class="mut">'+esc(c.notes)+'</div>':'')+'</td>'+
+        '<td><span class="type '+esc(c.type||'Lead')+'">'+esc(c.type||'Lead')+'</span></td>'+
+        '<td class="mut">'+esc(c.source||'')+'</td>'+
+        '<td class="mut">'+esc(c.phone||'')+(c.email?'<br>'+esc(c.email):'')+'</td>'+
+        '<td>'+s.deals+(s.closed?' <span class="mut">('+s.closed+' closed)</span>':'')+'</td>'+
+        '<td class="ltv">'+(s.ltv?money(s.ltv):'—')+'</td></tr>';
+    }).join('')||'<tr><td colspan="6" class="mut" style="padding:16px">No contacts yet.</td></tr>';
+    document.querySelectorAll('[data-id]').forEach(function(r){r.addEventListener('click',function(){openEdit(r.getAttribute('data-id'));});});
+  }
+  var F=['name','type','source','phone','email','notes'];
+  function openNew(){ CUR=null; el('mTitle').textContent='Add contact'; F.forEach(function(k){el('f_'+k).value=k==='type'?'Lead':'';}); el('delBtn').style.display='none'; el('scrim').classList.add('on'); el('f_name').focus(); }
+  function openEdit(id){ CUR=CONTACTS.find(function(x){return x.id===id;}); if(!CUR)return; el('mTitle').textContent='Edit contact'; F.forEach(function(k){el('f_'+k).value=CUR[k]==null?'':CUR[k];}); el('delBtn').style.display=''; el('scrim').classList.add('on'); }
+  function saveIt(){ var rec=CUR?Object.assign({},CUR):{}; F.forEach(function(k){rec[k]=el('f_'+k).value;}); window.RE.save('contacts',rec).then(function(){close2();load();}); }
+  function delIt(){ if(!CUR||!confirm('Delete this contact?'))return; window.RE.del('contacts',CUR.id).then(function(){close2();load();}); }
+  function close2(){ el('scrim').classList.remove('on'); }
+  window.openNew=openNew;window.saveIt=saveIt;window.delIt=delIt;window.close2=close2;
+  window.AssistantContext=function(){ return { view:'clients & leads', contacts:CONTACTS.slice(0,30).map(function(c){var s=stats(c.name);return {name:c.name,type:c.type,source:c.source,deals:s.deals,lifetimeValue:Math.round(s.ltv),notes:c.notes};}) }; };
+  load();
+})();
+</script>
+</body>
+</html>
